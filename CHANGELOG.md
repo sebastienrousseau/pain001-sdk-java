@@ -9,10 +9,20 @@ and this project adheres to the pain001 suite's `0.0.x` versioning: each
 release moves by `0.0.1`, in lockstep with the suite. The first release
 is 0.0.88, the first published to Maven Central.
 
-## [Unreleased]
+## [0.0.92] - 2026-12-03
 
-In lockstep with pain001 0.0.92. CI moves to the pain001 0.0.92
-server once it is on PyPI.
+Release 0.0.92 in lockstep with the pain001 suite.
+
+### Highlights
+
+- **In lockstep with pain001 0.0.92**: CI runs the client against a
+  live pain001 0.0.92 server, and the vendored conformance kit,
+  unchanged since 0.0.90, matches core's kit byte for byte.
+- **Code scanning on CodeQL action 4.39.5**: `github/codeql-action`
+  moves to 4.39.5 (CodeQL bundle 2.27.6), pinned by commit SHA.
+- **Same API as 0.0.91**: only `Pain001Client.VERSION`, and with it the
+  `User-Agent`, changed in the sources, so code written against 0.0.91
+  builds unchanged.
 
 ### Changed
 
