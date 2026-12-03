@@ -9,6 +9,15 @@ and this project adheres to the pain001 suite's `0.0.x` versioning: each
 release moves by `0.0.1`, in lockstep with the suite. The first release
 is 0.0.88, the first published to Maven Central.
 
+## [Unreleased]
+
+In lockstep with pain001 0.0.92. CI moves to the pain001 0.0.92
+server once it is on PyPI.
+
+### Changed
+
+- CI actions: `github/codeql-action` 4.39.5, pinned by commit SHA.
+
 ## [0.0.91] - 2026-11-25
 
 In lockstep with pain001 0.0.91.
