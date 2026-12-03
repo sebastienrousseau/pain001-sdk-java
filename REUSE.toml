@@ -9,7 +9,7 @@
 # licence and copyright.
 version = 1
 SPDX-PackageName = "pain001-sdk-java"
-SPDX-PackageSupplier = "Sebastien Rousseau <sebastian.rousseau@gmail.com>"
+SPDX-PackageSupplier = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
 SPDX-PackageDownloadLocation = "https://github.com/sebastienrousseau/pain001-sdk-java"
 
 [[annotations]]
