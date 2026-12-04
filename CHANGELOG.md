@@ -9,7 +9,21 @@ and this project adheres to the pain001 suite's `0.0.x` versioning: each
 release moves by `0.0.1`, in lockstep with the suite. The first release
 is 0.0.88, the first published to Maven Central.
 
-## [Unreleased]
+## [0.0.93] - 2026-12-04
+
+Release 0.0.93 in lockstep with the pain001 suite.
+
+### Highlights
+
+- **In lockstep with pain001 0.0.93**: CI runs the client against a
+  live pain001 0.0.93 server, and the vendored conformance kit,
+  unchanged since 0.0.90, matches core's kit byte for byte.
+- **v0.0.92 tag verifiable**: `KEYS.asc` now trusts the key that
+  signed the v0.0.92 tag, so `git verify-tag v0.0.92` succeeds against
+  this release's key list.
+- **Same API as 0.0.92**: only `Pain001Client.VERSION`, and with it the
+  `User-Agent`, changed in the sources, so code written against 0.0.92
+  builds unchanged.
 
 ### Changed
 
