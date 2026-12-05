@@ -6,6 +6,10 @@ The SDK follows the pain001 suite: each suite release is a release of
 this client, at the same version. What comes next is driven by what the
 server adds and what the conformance kit pins.
 
+## 0.0.94 (released 2026-12-05)
+
+- In lockstep with pain001 0.0.94; CI tests against that server.
+
 ## 0.0.93 (released 2026-12-04)
 
 - In lockstep with pain001 0.0.93; CI tests against that server.
