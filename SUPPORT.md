@@ -32,7 +32,8 @@ Do not open a public issue. Follow [SECURITY.md](SECURITY.md).
 
 | Version | Supported | Notes |
 | :--- | :--- | :--- |
-| 0.0.94 | Yes | Current release; tested against pain001 0.0.94 |
+| 0.0.95 | Yes | Current release; tested against pain001 0.0.95 |
+| 0.0.94 | No | Superseded by 0.0.95 |
 | 0.0.93 | No | Superseded by 0.0.94 |
 | 0.0.92 | No | Superseded by 0.0.93 |
 | 0.0.91 | No | Superseded by 0.0.92 |
