@@ -9,6 +9,20 @@ and this project adheres to the pain001 suite's `0.0.x` versioning: each
 release moves by `0.0.1`, in lockstep with the suite. The first release
 is 0.0.88, the first published to Maven Central.
 
+## [0.0.95] - 2026-12-06
+
+Release 0.0.95 in lockstep with the pain001 suite. Nothing changed in
+this SDK beyond the version.
+
+### Highlights
+
+- **In lockstep with pain001 0.0.95**: CI runs the client against a
+  live pain001 0.0.95 server, and the vendored conformance kit,
+  unchanged since 0.0.90, matches core's kit byte for byte.
+- **Same API as 0.0.94**: only `Pain001Client.VERSION`, and with it the
+  `User-Agent`, changed in the sources, so code written against 0.0.94
+  builds unchanged.
+
 ## [0.0.94] - 2026-12-05
 
 Release 0.0.94 in lockstep with the pain001 suite. Nothing changed in
