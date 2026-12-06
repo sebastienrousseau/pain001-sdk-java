@@ -9,6 +9,18 @@ and this project adheres to the pain001 suite's `0.0.x` versioning: each
 release moves by `0.0.1`, in lockstep with the suite. The first release
 is 0.0.88, the first published to Maven Central.
 
+## [Unreleased]
+
+### Added
+
+- Suite Consistency (`.github/workflows/suite-consistency.yml`), the
+  workflow every other pain001 family repository already carries. It
+  runs the core's ecosystem check, pinned at `0926936` (the pain001
+  0.0.95 release), daily and on dispatch, and fails when a family
+  publication (signed release, checksums, registry package, image or
+  website) is missing or disagrees with the suite version. Rendered by
+  pain001's `scripts/render_ecosystem_workflows.py`, not edited here.
+
 ## [0.0.95] - 2026-12-06
 
 Release 0.0.95 in lockstep with the pain001 suite. Nothing changed in

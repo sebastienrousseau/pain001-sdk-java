@@ -33,6 +33,7 @@ runs `make check` when it is created.
 | Docs lint | `make docs-lint` | markdownlint, codespell, REUSE (SPDX on every file), lychee over every Markdown link |
 | Dependency audit | `make audit` | CycloneDX SBOM scanned by OSV-Scanner |
 | Fuzz | `make fuzz` | Each Jazzer target for 60 s |
+| Suite Consistency (daily and on dispatch) | `make ecosystem-check` in a pain001 checkout (network) | Every pain001 family publication (signed releases, checksums, registries, images, website) agrees on the suite version |
 | CodeQL, Scorecard, DCO | (GitHub only) | Static analysis, supply-chain posture, `Signed-off-by` on every commit |
 | Release (dry run) | `make release-dry-run` | The release artifacts, signed with a throwaway key, without publishing |
 
