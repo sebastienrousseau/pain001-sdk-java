@@ -38,6 +38,11 @@ this SDK's sources beyond the version.
 
 ### Changed
 
+- `KEYS.asc` trusts the maintainer's second Secretive key on
+  rousseau-mbp-m1 (SHA256:E8VFg7zU...), as pain001.com's
+  `.github/allowed_signers` does. Without it, a tag signed with that
+  key fails the release workflow's tag check ("No principal
+  matched"), as pain001-sdk-go's v0.0.96 release did.
 - Build plugins: build-helper-maven-plugin 3.9.0 (Dependabot #31) and
   japicmp-maven-plugin 0.28.0 (Dependabot #30), with their SHA-256
   sums re-recorded in `.mvn/checksums/` by `make lock`. The docs-lint
