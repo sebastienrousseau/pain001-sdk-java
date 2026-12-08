@@ -9,6 +9,48 @@ and this project adheres to the pain001 suite's `0.0.x` versioning: each
 release moves by `0.0.1`, in lockstep with the suite. The first release
 is 0.0.88, the first published to Maven Central.
 
+## [0.0.96] - 2026-12-08
+
+Release 0.0.96 in lockstep with the pain001 suite. Nothing changed in
+this SDK's sources beyond the version.
+
+### Highlights
+
+- **In lockstep with pain001 0.0.96**: CI runs the client against a
+  live pain001 0.0.96 server, and the vendored conformance kit,
+  unchanged since 0.0.90, matches core's kit byte for byte.
+- **Suite Consistency**: a daily workflow runs the core's ecosystem
+  check and fails when any family publication is missing or disagrees
+  with the suite version.
+- **Same API as 0.0.95**: only `Pain001Client.VERSION`, and with it the
+  `User-Agent`, changed in the sources, so code written against 0.0.95
+  builds unchanged.
+
+### Added
+
+- Suite Consistency (`.github/workflows/suite-consistency.yml`), the
+  workflow every other pain001 family repository already carries. It
+  runs the core's ecosystem check, pinned at `54a865e` (the pain001
+  0.0.96 release), daily and on dispatch, and fails when a family
+  publication (signed release, checksums, registry package, image or
+  website) is missing or disagrees with the suite version. Rendered by
+  pain001's `scripts/render_ecosystem_workflows.py`, not edited here.
+
+### Changed
+
+- `KEYS.asc` trusts the maintainer's second Secretive key on
+  rousseau-mbp-m1 (SHA256:E8VFg7zU...), as pain001.com's
+  `.github/allowed_signers` does. Without it, a tag signed with that
+  key fails the release workflow's tag check ("No principal
+  matched"), as pain001-sdk-go's v0.0.96 release did.
+- Build plugins: build-helper-maven-plugin 3.9.0 (Dependabot #31) and
+  japicmp-maven-plugin 0.28.0 (Dependabot #30), with their SHA-256
+  sums re-recorded in `.mvn/checksums/` by `make lock`. The docs-lint
+  workflow takes actions/setup-node 7.2.0 (Dependabot #32).
+- CI's conformance server moves to pain001[api]==0.0.96; its lock also
+  moves uvicorn 0.54.0 to 0.56.0, since core 0.0.96's `api` extra
+  requires `uvicorn >= 0.55.0`.
+
 ## [0.0.95] - 2026-12-06
 
 Release 0.0.95 in lockstep with the pain001 suite. Nothing changed in
