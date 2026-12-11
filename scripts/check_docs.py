@@ -9,6 +9,7 @@ import argparse
 import re
 import sys
 from pathlib import Path
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = "pain001-sdk-java"
@@ -61,7 +62,8 @@ def check_readme() -> list[str]:
     ):
         if marker not in readme:
             errors.append(f"README.md: missing required signal {marker!r}")
-    if "raw.githubusercontent.com" in readme:
+    urls = re.findall(r'https?://[^\s"\'<>)]+', readme)
+    if any(urlparse(u).hostname == "raw.githubusercontent.com" for u in urls):
         errors.append("README.md: raw.githubusercontent.com image URL prohibited (use cloudcdn.pro)")
     if not (any(t in readme.lower() for t in ("minimum toolchain", "toolchain policy")) and "|" in readme):
         errors.append("README.md: missing minimum-toolchain policy table")
