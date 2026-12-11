@@ -1,0 +1,38 @@
+{
+  "actions": [
+    "actions/attest-build-provenance",
+    "actions/checkout",
+    "actions/configure-pages",
+    "actions/deploy-pages",
+    "actions/download-artifact",
+    "actions/setup-java",
+    "actions/setup-node",
+    "actions/setup-python",
+    "actions/upload-artifact",
+    "actions/upload-pages-artifact",
+    "codespell-project/actions-codespell",
+    "fsfe/reuse-action",
+    "github/codeql-action/analyze",
+    "github/codeql-action/init",
+    "github/codeql-action/upload-sarif",
+    "google/clusterfuzzlite/actions/build_fuzzers",
+    "google/clusterfuzzlite/actions/run_fuzzers",
+    "lycheeverse/lychee-action",
+    "ossf/scorecard-action",
+    "sebastienrousseau/pain001/.github/actions/check-ecosystem"
+  ],
+  "images": [
+    "gcr.io/oss-fuzz-base/base-builder-jvm",
+    "mcr.microsoft.com/devcontainers/java"
+  ],
+  "maven": [
+    "com.code-intelligence:jazzer-junit",
+    "com.fasterxml.jackson.core:jackson-databind",
+    "org.junit.jupiter:junit-jupiter",
+    "org.junit:junit-bom",
+    "org.openjdk.jmh:jmh-core"
+  ],
+  "maven_checksums_max": 894,
+  "python_docs_max": 29,
+  "python_server_max": 35
+}

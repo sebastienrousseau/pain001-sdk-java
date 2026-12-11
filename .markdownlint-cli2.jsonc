@@ -9,6 +9,7 @@
     "MD033": false,
     "MD041": false,
     "MD024": { "siblings_only": true },
+    "MD004": false,
     "MD029": false,
     "MD036": false,
     "MD040": false,
@@ -21,6 +22,7 @@
     "target/**",
     "site/**",
     "conformance/**",
+    "releases/**",
     "CHANGELOG.md"
   ]
 }

@@ -7,7 +7,7 @@
 
   <groupId>com.pain001</groupId>
   <artifactId>pain001-sdk</artifactId>
-  <version>0.0.96</version>
+  <version>0.0.97</version>
   <packaging>jar</packaging>
 
   <name>pain001-sdk</name>
@@ -182,7 +182,7 @@
             <show>public</show>
             <doctitle>pain001-sdk-java ${project.version} API</doctitle>
             <windowtitle>pain001-sdk-java ${project.version} API</windowtitle>
-            <bottom><![CDATA[&copy; 2026 <a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>]]></bottom>
+            <bottom><![CDATA[© 2026 <a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>]]></bottom>
           </configuration>
         </plugin>
         <plugin>

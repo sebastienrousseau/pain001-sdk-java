@@ -1,0 +1,1 @@
+{"face":"berlin_group","version":"1.3","payload":{"instructedAmount":{"currency":"EUR","amount":"10.00"}},"loss_report":{"lossy":true,"mapped_paths":["/a"],"unmapped_paths":["/b"],"notes":[]}}

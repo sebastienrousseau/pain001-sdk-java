@@ -2,7 +2,7 @@
 
 # Packaging
 
-For integrators and anyone repackaging the SDK.
+For integrators and distribution maintainers repackaging the SDK.
 
 ## Registry
 
@@ -16,24 +16,24 @@ SHA-1 files.
 <dependency>
   <groupId>com.pain001</groupId>
   <artifactId>pain001-sdk</artifactId>
-  <version>0.0.96</version>
+  <version>0.0.97</version>
 </dependency>
 ```
 
-Gradle: `implementation("com.pain001:pain001-sdk:0.0.96")`.
+Gradle: `implementation("com.pain001:pain001-sdk:0.0.97")`.
 
 The release workflow (`.github/workflows/release.yml`) builds these
-from the signed tag `v0.0.96`, attaches them to the GitHub release with
-a CycloneDX SBOM (`pain001-sdk-0.0.96.cdx.json`), `SHA256SUMS` and a
-build provenance attestation, then publishes to Maven Central.
+from the signed tag `v0.0.97`, attaches them to the GitHub release with
+a CycloneDX SBOM (`pain001-sdk-0.0.97.cdx.json`), `SHA256SUMS` and a
+SLSA build provenance attestation, then publishes to Maven Central.
 
 ## Verifying a download
 
 ```sh
 sha256sum -c SHA256SUMS                       # from the GitHub release
-gh attestation verify pain001-sdk-0.0.96.jar --repo sebastienrousseau/pain001-sdk-java
-gpg --import MAVEN-SIGNING-KEY.asc               # or fetch it from keyserver.ubuntu.com
-gpg --verify pain001-sdk-0.0.96.jar.asc pain001-sdk-0.0.96.jar
+gh attestation verify pain001-sdk-0.0.97.jar --repo sebastienrousseau/pain001-sdk-java
+gpg --import MAVEN-SIGNING-KEY.asc            # or fetch it from keyserver.ubuntu.com
+gpg --verify pain001-sdk-0.0.97.jar.asc pain001-sdk-0.0.97.jar
 ```
 
 The Maven artifacts are signed by the RSA-4096 release key
@@ -43,8 +43,30 @@ The Maven artifacts are signed by the RSA-4096 release key
 `keys.openpgp.org`. It expires on 2028-11-13 and will be extended or
 replaced, in a signed commit, before then.
 
-The release tag is SSH-signed; `KEYS.asc` lists the signing key and how
-to verify a tag with `git tag -v`.
+The release tag is SSH-signed; `KEYS.asc` lists the signing keys and how
+to verify a tag with `git verify-tag`.
+
+## Reproducible builds
+
+Release JARs fix `project.build.outputTimestamp` (honouring
+`SOURCE_DATE_EPOCH` when set), and `make reproducible`
+(`scripts/reproducible.sh`) builds the release JARs and CycloneDX SBOM
+twice in separate directories and checks that every SHA-256 hash matches
+byte for byte. CI runs `make reproducible` on every push and pull
+request.
+
+## Unix staging contract (`GNUmakefile` and `pkg/`)
+
+For system packagers staging the library into a filesystem root,
+`GNUmakefile` provides `install` and `uninstall` targets honouring
+`PREFIX` (default `/usr/local`) and `DESTDIR`:
+
+```sh
+make DESTDIR=/tmp/stage PREFIX=/usr/local install
+make DESTDIR=/tmp/stage PREFIX=/usr/local uninstall
+```
+
+See [`pkg/README.md`](../pkg/README.md) for the staged file layout.
 
 ## Licence
 
@@ -61,11 +83,18 @@ in CI. The one runtime dependency, Jackson databind, is Apache-2.0.
   An offline build works from a local repository filled by one online
   `./mvnw -B verify`; `-o` then builds without the network.
 
-## Distribution packages
+## Distribution packages, containers and native binaries
 
-N/A. This is a library consumed through Maven Central; Java libraries
-are not packaged per distribution (deb, rpm, Homebrew, Nix) unless an
-application in that distribution needs them, and none does. There is no
-binary, man page or shell completion to install. A distribution that
-wants to package it can build from the signed tag with `./mvnw -B
--DskipTests package`.
+Not applicable:
+
+- **Native `musl` / static binaries**: this project produces a
+  platform-independent JVM bytecode JAR, not an ahead-of-time native
+  executable.
+- **Container images**: `pain001-sdk-java` is an in-process client
+  library, not a standalone daemon; run the `pain001` server container
+  when you need a containerised service.
+- **Repology and OS distribution packages**: Java libraries are consumed
+  from Maven Central rather than packaged per Linux distribution (deb,
+  rpm, Homebrew, Nix), so Repology does not track `pain001-sdk-java`.
+- **Shell completions and manpage**: there is no CLI binary, so shell
+  completions and manpage generation do not apply.
