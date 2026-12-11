@@ -102,7 +102,7 @@ jobs:
         run: make bench-smoke
 
   semver-check:
-    name: API breakage semver-check against the last release
+    name: API breakage against the last release
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

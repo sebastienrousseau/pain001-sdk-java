@@ -193,8 +193,8 @@ esac
 
 if [ -z "${MVNW_USERNAME-}" ] && command -v curl >/dev/null; then
   verbose "Found curl ... using curl"
-  curl ${__MVNW_QUIET_CURL:+"$__MVNW_QUIET_CURL"} --connect-timeout 20 --retry 8 --retry-all-errors --retry-delay 5 -f -L -o "$TMP_DOWNLOAD_DIR/$distributionUrlName" "$distributionUrl" \
-    || curl ${__MVNW_QUIET_CURL:+"$__MVNW_QUIET_CURL"} --connect-timeout 20 --retry 5 --retry-all-errors --retry-delay 5 -f -L -o "$TMP_DOWNLOAD_DIR/$distributionUrlName" "https://archive.apache.org/dist/maven/maven-3/3.10.2/binaries/$distributionUrlName" \
+  curl ${__MVNW_QUIET_CURL:+"$__MVNW_QUIET_CURL"} -A "Apache-Maven-Wrapper/3.3.4" --connect-timeout 10 --retry 4 --retry-all-errors --retry-delay 3 -f -L -o "$TMP_DOWNLOAD_DIR/$distributionUrlName" "$distributionUrl" \
+    || curl ${__MVNW_QUIET_CURL:+"$__MVNW_QUIET_CURL"} -A "Apache-Maven-Wrapper/3.3.4" --connect-timeout 10 --retry 4 --retry-all-errors --retry-delay 3 -f -L -o "$TMP_DOWNLOAD_DIR/$distributionUrlName" "https://repo1.maven.org/maven2/org/apache/maven/apache-maven/3.10.2/$distributionUrlName" \
     || die "curl: Failed to fetch $distributionUrl"
 elif [ -z "${MVNW_USERNAME-}" ] && command -v wget >/dev/null; then
   verbose "Found wget ... using wget"
