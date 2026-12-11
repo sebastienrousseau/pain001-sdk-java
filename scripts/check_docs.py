@@ -56,7 +56,7 @@ def check_readme() -> list[str]:
         '<p align="center">',
         f'<h1 align="center">{PROJECT}</h1>',
         "ossf-scorecard",
-        "https://cloudcdn.pro/pain001/v1/logos/pain001.svg",
+        f"https://cloudcdn.pro/{PROJECT}/v1/logos/{PROJECT}.svg",
         f"https://cloudcdn.pro/{PROJECT}/v1/images/demo-",
         "https://github.com/sebastienrousseau/pain001/blob/main/docs/IMPLEMENTATION-PLAN.md",
     ):
@@ -86,6 +86,7 @@ def check_em_dashes() -> list[str]:
     errors: list[str] = []
     targets = [
         ROOT / "README.md",
+        ROOT / "CHANGELOG.md",
         ROOT / ".github" / "pull_request_template.md",
         ROOT / "docs" / "MIGRATION.md",
         ROOT / "docs" / "packaging.md",
