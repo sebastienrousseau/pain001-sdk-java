@@ -8,7 +8,7 @@
 site_name: pain001-sdk-java
 site_description: A typed Java client for the pain001 REST API.
 site_url: https://sebastienrousseau.github.io/pain001-sdk-java/
-copyright: '&copy; 2026 <a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>'
+copyright: '© 2026 <a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>'
 repo_url: https://github.com/sebastienrousseau/pain001-sdk-java
 repo_name: sebastienrousseau/pain001-sdk-java
 edit_uri: edit/main/docs/
@@ -70,6 +70,7 @@ nav:
   - Home: index.md
   - Using the SDK:
       - Overview (README): readme.md
+      - Migration guide: MIGRATION.md
       - API reference (Javadoc): https://sebastienrousseau.github.io/pain001-sdk-java/api/
       - Benchmarks: BENCHMARKS.md
       - Ecosystem comparison: COMPARISON.md

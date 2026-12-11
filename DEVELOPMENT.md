@@ -24,11 +24,14 @@ runs `make check` when it is created.
 
 | CI job | Local command | What it checks |
 | :--- | :--- | :--- |
-| CI / Lint and format | `make format-check size lint` and `scripts/verify-release-versions` | No tabs, trailing spaces or CRLF; 500 lines per file; `javac -Xlint:all -Werror`; PMD complexity ceilings; every file states the same version |
-| CI / Build and unit tests (Java 17, 21) | `make check` | All of the above plus `mvn verify`: unit tests, Jazzer seeds, JaCoCo 100 % line and branch, PMD; the examples compile |
+| CI / Lint and format | `make format-check size complexity deps-check readme-check lint` and `scripts/verify-release-versions` | No tabs, trailing spaces or CRLF; 500 lines per file; 10/15/30/60/500 complexity ceilings (`complexity-baseline.json`); dependency/action/image baseline (`dependency-baseline.json`); README template and zero em dashes; `javac -Xlint:all -Werror`; PMD; every file states the same version |
+| CI / Build and unit tests (Java 17, 21) | `make check` and `make DESTDIR=/tmp/stage install` | All of the above plus `mvn verify`: unit tests, Jazzer seeds, `fuzz/corpus` replay, README snippets compile, JaCoCo 100 % line and branch, PMD, examples compile, `GNUmakefile` staging |
 | CI / Conformance kit against pain001 serve | `make regression` | The full run below |
 | CI / Benchmarks smoke | `make bench-smoke` | Every JMH benchmark compiles and runs once; nothing is asserted |
-| CI / API breakage | `make api-check` | japicmp against the last release on Maven Central; a no-op until one exists |
+| CI / API breakage semver-check | `make api-check` | `javap` public signature diff against the previous git tag, plus `japicmp` against Maven Central |
+| CI / Reproducible release build | `make reproducible` | Builds release JARs and CycloneDX SBOM twice with `SOURCE_DATE_EPOCH` and compares SHA-256 |
+| CI / Devcontainer smoke | `docker build` from `.devcontainer/` | Verifies the digest-pinned devcontainer base image boots cleanly |
+| ClusterFuzzLite PR fuzzing | `make fuzz-replay` / `.clusterfuzzlite/` | ClusterFuzzLite Jazzer fuzzing in `code-change` mode on pull requests |
 | Docs / Build the manual | `make manual` | MkDocs strict build and the Javadoc (`-Xdoclint:all`, warnings fail) |
 | Docs lint | `make docs-lint` | markdownlint, codespell, REUSE (SPDX on every file), lychee over every Markdown link |
 | Dependency audit | `make audit` | CycloneDX SBOM scanned by OSV-Scanner |

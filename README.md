@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sebastienrousseau/pain001-sdk-java/main/.github/demo.gif" alt="The GenerateCreditTransfer example calling a local pain001 server: health check, validation of the synthetic credit-transfer CSV, generation of a pain.001.001.09 file, then the first lines of that XML" width="100%" />
+  <img src="https://cloudcdn.pro/pain001-sdk-java/v1/images/demo-0.0.97.gif" alt="The GenerateCreditTransfer example calling a local pain001 server: health check, validation of the synthetic credit-transfer CSV, generation of a pain.001.001.09 file, then the first lines of that XML" width="100%" />
 </p>
 
 ---
@@ -65,28 +65,36 @@
 <dependency>
   <groupId>com.pain001</groupId>
   <artifactId>pain001-sdk</artifactId>
-  <version>0.0.96</version>
+  <version>0.0.97</version>
 </dependency>
 ```
 
 Gradle (Kotlin DSL):
 
 ```kotlin
-implementation("com.pain001:pain001-sdk:0.0.96")
+implementation("com.pain001:pain001-sdk:0.0.97")
 ```
 
 0.0.88 was the first release published to Maven Central, in lockstep
-with the pain001 suite. Each release is signed with GPG, ships a
-CycloneDX SBOM and `SHA256SUMS` on its GitHub release, and carries a
-build provenance attestation ([`docs/packaging.md`](docs/packaging.md)).
+with the pain001 suite. Each release is built from a signed tag, signed
+with GPG, ships a CycloneDX SBOM and `SHA256SUMS` on its GitHub release,
+and carries a SLSA build provenance attestation
+([`docs/packaging.md`](docs/packaging.md)).
 
-From source, into your local Maven repository:
+From source, into your local Maven repository or a staged prefix
+(`GNUmakefile` honors `PREFIX` and `DESTDIR`):
 
 ```sh
-git clone https://github.com/sebastienrousseau/pain001-sdk-java
-cd pain001-sdk-java
 ./mvnw -B install
+make DESTDIR=/tmp/stage PREFIX=/usr/local install
 ```
+
+Distribution and native binary applicability: this repository ships a
+platform-independent JVM bytecode library JAR (`com.pain001:pain001-sdk`)
+through Maven Central. It ships no command-line executable, so native
+`musl` or static binaries, container images, Repology OS package
+tracking, shell completions and manpage generation do not apply
+([`docs/packaging.md`](docs/packaging.md)).
 
 The one runtime dependency is Jackson databind (`com.fasterxml.jackson.core:jackson-databind`).
 
@@ -95,11 +103,17 @@ The one runtime dependency is Jackson databind (`com.fasterxml.jackson.core:jack
 ## Requirements
 
 - Java 17 or newer; CI builds and tests on Temurin 17 and 21 on Linux
-  ([toolchain policy](docs/POLICIES.md)).
+  ([minimum toolchain policy](docs/POLICIES.md)).
 - Maven 3.9.0 or newer to build from source (`./mvnw` brings 3.10.2).
 - A running pain001 server (`pain001 serve`, from `pip install 'pain001[api]'`)
   to call. This SDK is a client: the generation and validation happen in
   the server. CI tests against pain001 0.0.96, the latest released core.
+
+| Component | Minimum toolchain | Tested in CI | Toolchain policy |
+| :--- | :--- | :--- | :--- |
+| Java runtime and compiler | Java 17 (`maven.compiler.release=17`) | Temurin 17 and Temurin 21 | Raised only with changelog notice in a new release ([`docs/POLICIES.md`](docs/POLICIES.md)) |
+| Build tool | Maven 3.9.0 (required for `.mvn/checksums/`) | Maven 3.10.2 via `./mvnw` (SHA-256 verified) | Pinned in `.mvn/wrapper/maven-wrapper.properties` |
+| Server backend | `pain001 serve` 0.0.88+ | `pain001[api]==0.0.96` (hash-pinned) | Lockstep suite conformance kit in `conformance/` |
 
 ---
 
@@ -327,13 +341,14 @@ request and response content out of exception messages. Use https and
 an API key for any server that is not on loopback. The test data in
 `conformance/` is synthetic.
 
-Responses are untrusted input. Two Jazzer fuzz targets
-(`src/fuzz/java/`) feed arbitrary bytes to the response decoding and
-answer every typed call with an arbitrary status and body; their
-committed seeds, including every past finding, replay in every build,
-and CI fuzzes each target for 60 seconds on every pull request. The
-project is not in OSS-Fuzz. Dependencies are pinned by SHA-256
-(`.mvn/checksums/`) and audited with OSV-Scanner on every push.
+Responses are untrusted input. Jazzer fuzz targets (`src/fuzz/java/` and
+`fuzz/`) feed arbitrary bytes to the response decoding and answer every
+typed call with an arbitrary status and body; their committed seed
+corpus (`src/fuzz/resources/` and `fuzz/corpus/`), including every past
+finding, replays in `make check`, and CI fuzzes each target under both
+Jazzer and ClusterFuzzLite (`code-change` mode) on every pull request.
+Dependencies are pinned by SHA-256 (`.mvn/checksums/`), guarded by
+`dependency-baseline.json`, and audited with OSV-Scanner on every push.
 
 ---
 
@@ -342,9 +357,11 @@ project is not in OSS-Fuzz. Dependencies are pinned by SHA-256
 [User manual](https://sebastienrousseau.github.io/pain001-sdk-java/) ·
 [API reference (Javadoc)](https://sebastienrousseau.github.io/pain001-sdk-java/api/) ·
 [Developer docs](DEVELOPMENT.md) ·
-[Ecosystem map](docs/COMPARISON.md)
+[Ecosystem map](docs/COMPARISON.md) ·
+[Implementation plan](https://github.com/sebastienrousseau/pain001/blob/main/docs/IMPLEMENTATION-PLAN.md)
 
 Also: [Architecture](docs/ARCHITECTURE.md) ·
+[Migration guide](docs/MIGRATION.md) ·
 [Decisions](docs/adr/README.md) ·
 [Benchmarks](docs/BENCHMARKS.md) ·
 [Packaging](docs/packaging.md) ·

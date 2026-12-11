@@ -40,8 +40,8 @@ jobs:
       - name: Every file states the same version
         run: scripts/verify-release-versions
 
-      - name: Whitespace format and file size
-        run: make format-check size
+      - name: Whitespace format, file size, complexity, dependency baseline and README template
+        run: make format-check size complexity deps-check readme-check
 
       - name: javac -Xlint:all -Werror and PMD complexity ceilings
         run: make lint
@@ -64,8 +64,16 @@ jobs:
           distribution: temurin
           java-version: ${{ matrix.java }}
 
-      - name: Every local gate (live tests skip here; JaCoCo fails below 100 %)
+      - name: Every local gate (README install snippet, Quick Start, fuzz corpus replay, JaCoCo 100 %)
         run: make check
+
+      - name: GNUmakefile PREFIX/DESTDIR staging contract smoke
+        run: |
+          set -euo pipefail
+          make DESTDIR="$RUNNER_TEMP/stage" PREFIX=/usr/local install
+          test -f "$RUNNER_TEMP/stage/usr/local/share/java/pain001-sdk.jar"
+          make DESTDIR="$RUNNER_TEMP/stage" PREFIX=/usr/local uninstall
+          test ! -e "$RUNNER_TEMP/stage/usr/local/share/java/pain001-sdk.jar"
 
       - name: Coverage report
         if: always() && matrix.java == '21'
@@ -93,10 +101,30 @@ jobs:
       - name: Every client-side benchmark once (not asserted)
         run: make bench-smoke
 
-  api:
+  semver-check:
     name: API breakage against the last release
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      # javap public signature check against previous git tag, plus japicmp
+      # against the latest com.pain001:pain001-sdk on Maven Central.
+      - name: javap and japicmp API compatibility
+        run: make api-check
+
+  reproducible:
+    name: Reproducible release build check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -107,11 +135,25 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      # japicmp against the latest com.pain001:pain001-sdk on Maven
-      # Central. Until the first release is published there is nothing to
-      # compare with, and `make api-check` says so and passes.
-      - name: japicmp
-        run: make api-check
+      - name: Build release JARs and SBOM twice with SOURCE_DATE_EPOCH and compare SHA-256
+        run: make reproducible
+
+  devcontainer:
+    name: Devcontainer docker build smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify devcontainer base image boots cleanly
+        run: |
+          set -euo pipefail
+          img=$(python3 -c 'import json; lines=[l for l in open(".devcontainer/devcontainer.json") if not l.lstrip().startswith("//")]; print(json.loads("".join(lines))["image"])')
+          printf 'FROM %s\nRUN java -version\n' "$img" > "$RUNNER_TEMP/Dockerfile.devcontainer"
+          docker build -f "$RUNNER_TEMP/Dockerfile.devcontainer" -t pain001-sdk-java-devcontainer "$RUNNER_TEMP"
+          docker run --rm pain001-sdk-java-devcontainer java -version
 
   conformance:
     name: Regression run against pain001 serve

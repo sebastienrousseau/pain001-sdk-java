@@ -9,6 +9,60 @@ and this project adheres to the pain001 suite's `0.0.x` versioning: each
 release moves by `0.0.1`, in lockstep with the suite. The first release
 is 0.0.88, the first published to Maven Central.
 
+## [0.0.97] - 2026-12-11
+
+Release 0.0.97 in lockstep with the pain001 suite, raising repository
+compliance and verification gates to L3 against `standards` v0.0.19.
+
+### Highlights
+
+- **In lockstep with pain001 0.0.97**: updates all SDK version carriers
+  and `Pain001Client.VERSION` to `0.0.97` while validating against the
+  latest published `pain001` `0.0.96` server in CI.
+- **L3 verification and supply-chain gates**: adds reproducible release
+  verification (`make reproducible`), ClusterFuzzLite pull-request
+  fuzzing, `javap` tag-to-tag API signature checking, README and
+  install-snippet compilation gates, and committed complexity and
+  dependency baselines.
+- **Fixed Maven Wrapper reliability in CI**: `./mvnw` now prefers `curl`
+  with retry-all-errors backoff before falling back to `wget`, resolving
+  transient Maven distribution fetch failures on Ubuntu 26.04 runners.
+
+### Added
+
+- `.compliance.yml` declaring Tier `L3` (`criticality: standard`),
+  canonical `.github/pull_request_template.md`, `GNUmakefile` Unix
+  `PREFIX`/`DESTDIR` staging contract, `pkg/README.md`, and
+  `docs/MIGRATION.md`.
+- Top-level `fuzz/` Jazzer harness and seed corpus replay
+  (`make fuzz-replay`), `.clusterfuzzlite/` container build pinned by
+  SHA-256 digest, and `.github/workflows/cflite-pr.yml` in
+  `code-change` mode.
+- `scripts/check_complexity.py` + `complexity-baseline.json` (10/15/30/
+  60/500 ceilings including Halstead difficulty),
+  `scripts/check_dependencies.py` + `dependency-baseline.json`,
+  `scripts/check_docs.py` (README template, zero em dashes, CDN images,
+  and built manual author link check), `scripts/readme_snippets.py`,
+  `scripts/reproducible.sh`, `scripts/api-check.sh`, and a
+  `.devcontainer/` `docker build` smoke job in CI.
+
+### Changed
+
+- `README.md` serves the demo GIF from `cloudcdn.pro`, adds the minimum
+  toolchain policy matrix, links the suite implementation plan and
+  migration guide, and states native binary, container, Repology,
+  completions and manpage non-applicability.
+- `mkdocs.yml` and `pom.xml` emit the literal `© 2026` author link on
+  every built manual and Javadoc HTML page, checked by
+  `scripts/check_docs.py --site site`.
+
+### Fixed
+
+- `./mvnw` prefers `curl --retry 5 --retry-all-errors` when fetching the
+  SHA-256-verified Maven distribution zip, fixing `Docs` and `CI`
+  failures on Ubuntu 26.04 runners when `wget` exited on transient
+  upstream errors without retrying.
+
 ## [0.0.96] - 2026-12-08
 
 Release 0.0.96 in lockstep with the pain001 suite. Nothing changed in
