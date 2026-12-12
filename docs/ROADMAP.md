@@ -6,6 +6,10 @@ The SDK follows the pain001 suite: each suite release is a release of
 this client, at the same version. What comes next is driven by what the
 server adds and what the conformance kit pins.
 
+## 0.0.98 (released 2026-12-11)
+
+- In lockstep with pain001 0.0.98; CI validates against the published pain001 0.0.97 server, and the README upgrades to full portfolio template parity.
+
 ## 0.0.97 (released 2026-12-11)
 
 - In lockstep with pain001 0.0.97; L3 compliance gates (reproducible builds, ClusterFuzzLite, complexity and dependency baselines, README and snippet CI, migration guide).

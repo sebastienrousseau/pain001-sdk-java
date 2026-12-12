@@ -9,6 +9,33 @@ and this project adheres to the pain001 suite's `0.0.x` versioning: each
 release moves by `0.0.1`, in lockstep with the suite. The first release
 is 0.0.88, the first published to Maven Central.
 
+## [0.0.98] - 2026-12-11
+
+Release 0.0.98 in lockstep with the pain001 suite.
+
+### Highlights
+
+- **In lockstep with pain001 0.0.98**: updates all SDK version carriers
+  and `Pain001Client.VERSION` to `0.0.98` and moves CI conformance
+  validation to the published `pain001[api]==0.0.97` server.
+- **README and documentation alignment**: upgrades `README.md` and
+  `scripts/check_docs.py` to project-scoped `cloudcdn.pro` logo and
+  `demo-0.0.98.gif` assets, the full 14-component pain001 ecosystem
+  inventory, live manual links, and copyright attribution.
+- **Same API as 0.0.97**: only `Pain001Client.VERSION`, and with it the
+  `User-Agent`, changed in the Java sources, verified by `javap` and
+  `japicmp` against Maven Central.
+
+### Changed
+
+- CI's conformance server moves to `pain001[api]==0.0.97` in
+  `ci/server-requirements.in` and hash-pinned `ci/server-requirements.txt`.
+- `README.md` uses `https://cloudcdn.pro/pain001-sdk-java/v1/logos/pain001-sdk-java.svg`
+  and `demo-0.0.98.gif` (re-rendered in `.github/demo.gif`), lists all 14
+  pain001 ecosystem repositories, links the live manual on
+  `sebastienrousseau.com`, and closes `## Security` and `## License`
+  per the portfolio template.
+
 ## [0.0.97] - 2026-12-11
 
 Release 0.0.97 in lockstep with the pain001 suite, raising repository

@@ -73,7 +73,7 @@ generation refusals as untyped exception bodies.
 To migrate:
 
 1. Replace the generated client dependency in `pom.xml` or
-   `build.gradle.kts` with `com.pain001:pain001-sdk:0.0.97`.
+   `build.gradle.kts` with `com.pain001:pain001-sdk:0.0.98`.
 2. Replace `ApiClient` configuration with `Pain001Client.builder()`.
 3. Replace generated API method calls with `health()`, `validate(...)`,
    `generate(...)`, `check(...)`, `faces()`, `projectFace(...)`, or
@@ -86,4 +86,4 @@ To migrate:
 `pain001` suite. CI runs both a `javap` public signature check against
 the previous git tag (`scripts/api-check.sh`) and `japicmp` against the
 latest Maven Central release. No breaking change has been made to
-`com.pain001.sdk` between `0.0.88` and `0.0.97`.
+`com.pain001.sdk` between `0.0.88` and `0.0.98`.

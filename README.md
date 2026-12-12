@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
 
 <p align="center">
-  <img src="https://cloudcdn.pro/pain001/v1/logos/pain001.svg" alt="pain001-sdk-java logo" width="128" />
+  <img src="https://cloudcdn.pro/pain001-sdk-java/v1/logos/pain001-sdk-java.svg" alt="pain001-sdk-java logo" width="128" />
 </p>
 
 <h1 align="center">pain001-sdk-java</h1>
@@ -13,14 +13,14 @@
 <p align="center">
   <a href="https://github.com/sebastienrousseau/pain001-sdk-java/actions"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/pain001-sdk-java/ci.yml?style=for-the-badge&logo=github" alt="Build" height="28" /></a>
   <a href="https://central.sonatype.com/artifact/com.pain001/pain001-sdk"><img src="https://img.shields.io/maven-central/v/com.pain001/pain001-sdk?style=for-the-badge&color=fc8d62&logo=apachemaven" alt="Registry" height="28" /></a>
-  <a href="https://sebastienrousseau.github.io/pain001-sdk-java/api/"><img src="https://img.shields.io/badge/docs-javadoc-blue?style=for-the-badge&labelColor=555555&logo=readthedocs" alt="Docs" height="28" /></a>
+  <a href="https://sebastienrousseau.com/pain001-sdk-java/api/"><img src="https://img.shields.io/badge/docs-javadoc-blue?style=for-the-badge&labelColor=555555&logo=readthedocs" alt="Docs" height="28" /></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/pain001-sdk-java"><img src="https://img.shields.io/ossf-scorecard/github.com/sebastienrousseau/pain001-sdk-java?style=for-the-badge&label=OpenSSF%20Scorecard&logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg?style=for-the-badge" alt="License: Apache-2.0 OR MIT" height="28" /></a>
   <a href="https://github.com/sebastienrousseau/pain001-sdk-java/blob/main/docs/POLICIES.md"><img src="https://img.shields.io/badge/Java-17%2B-93450a.svg?style=for-the-badge&logo=openjdk" alt="Java 17 or newer" height="28" /></a>
 </p>
 
 <p align="center">
-  <img src="https://cloudcdn.pro/pain001-sdk-java/v1/images/demo-0.0.97.gif" alt="The GenerateCreditTransfer example calling a local pain001 server: health check, validation of the synthetic credit-transfer CSV, generation of a pain.001.001.09 file, then the first lines of that XML" width="100%" />
+  <img src="https://cloudcdn.pro/pain001-sdk-java/v1/images/demo-0.0.98.gif" alt="The GenerateCreditTransfer example calling a local pain001 server: health check, validation of the synthetic credit-transfer CSV, generation of a pain.001.001.09 file, then the first lines of that XML" width="100%" />
 </p>
 
 ---
@@ -65,14 +65,14 @@
 <dependency>
   <groupId>com.pain001</groupId>
   <artifactId>pain001-sdk</artifactId>
-  <version>0.0.97</version>
+  <version>0.0.98</version>
 </dependency>
 ```
 
 Gradle (Kotlin DSL):
 
 ```kotlin
-implementation("com.pain001:pain001-sdk:0.0.97")
+implementation("com.pain001:pain001-sdk:0.0.98")
 ```
 
 0.0.88 was the first release published to Maven Central, in lockstep
@@ -107,13 +107,13 @@ The one runtime dependency is Jackson databind (`com.fasterxml.jackson.core:jack
 - Maven 3.9.0 or newer to build from source (`./mvnw` brings 3.10.2).
 - A running pain001 server (`pain001 serve`, from `pip install 'pain001[api]'`)
   to call. This SDK is a client: the generation and validation happen in
-  the server. CI tests against pain001 0.0.96, the latest released core.
+  the server. CI tests against pain001 0.0.97, the latest released core.
 
 | Component | Minimum toolchain | Tested in CI | Toolchain policy |
 | :--- | :--- | :--- | :--- |
 | Java runtime and compiler | Java 17 (`maven.compiler.release=17`) | Temurin 17 and Temurin 21 | Raised only with changelog notice in a new release ([`docs/POLICIES.md`](docs/POLICIES.md)) |
 | Build tool | Maven 3.9.0 (required for `.mvn/checksums/`) | Maven 3.10.2 via `./mvnw` (SHA-256 verified) | Pinned in `.mvn/wrapper/maven-wrapper.properties` |
-| Server backend | `pain001 serve` 0.0.88+ | `pain001[api]==0.0.96` (hash-pinned) | Lockstep suite conformance kit in `conformance/` |
+| Server backend | `pain001 serve` 0.0.88+ | `pain001[api]==0.0.97` (hash-pinned) | Lockstep suite conformance kit in `conformance/` |
 
 ---
 
@@ -162,11 +162,20 @@ the clients agree on what the server does.
 
 | Component | Purpose | Use case |
 | :--- | :--- | :--- |
-| [`pain001`](https://github.com/sebastienrousseau/pain001) | Generates and validates ISO 20022 payment files; `pain001 serve` is the REST API this SDK calls | The engine behind every client |
-| **`pain001-sdk-java`** | Typed Java client for the REST API | JVM services that produce or check payment files |
-| [`pain001-sdk-go`](https://github.com/sebastienrousseau/pain001-sdk-go), [`-rust`](https://github.com/sebastienrousseau/pain001-sdk-rust), [`-dotnet`](https://github.com/sebastienrousseau/pain001-sdk-dotnet), [`-cpp`](https://github.com/sebastienrousseau/pain001-sdk-cpp) | Typed clients for the same API, proven by the same kit | Services in those languages |
-| [`pain001-mcp`](https://github.com/sebastienrousseau/pain001-mcp) | MCP server exposing pain001 validation, generation and inspection | Agent workflows over payment files |
-| [`pain001-lsp`](https://github.com/sebastienrousseau/pain001-lsp) | Language server for pain001 input files | Editor support |
+| [`pain001`](https://github.com/sebastienrousseau/pain001) | Generation, validation, CLI and REST | Payment-file pipelines |
+| [`pain001-mcp`](https://github.com/sebastienrousseau/pain001-mcp) | Model Context Protocol server | Agent tools for payment data |
+| [`pain001-lsp`](https://github.com/sebastienrousseau/pain001-lsp) | Language Server Protocol server | Editor diagnostics for payment data |
+| [`pain001-loader-mt101`](https://github.com/sebastienrousseau/pain001-loader-mt101) | SWIFT MT101 loader plugin | Convert supported MT101 inputs |
+| [`pain001-loader-xlsx`](https://github.com/sebastienrousseau/pain001-loader-xlsx) | Excel loader plugin | Read .xlsx and .xlsm payment inputs |
+| [`pain001-mockbank`](https://github.com/sebastienrousseau/pain001-mockbank) | Synthetic SFTP bank-response test service | Generate pain.002 replies in integration tests |
+| [`pain001-plugin-template`](https://github.com/sebastienrousseau/pain001-plugin-template) | Cookiecutter plugin scaffold | Develop an external loader or validator |
+| [`pain001-fast`](https://github.com/sebastienrousseau/pain001-fast) | Experimental native validation extension | Optional IBAN, BIC and character-set helpers |
+| [`pain001.com`](https://github.com/sebastienrousseau/pain001.github.io) | Website and browser demo | Browse documentation and try the library |
+| [`pain001-sdk-go`](https://github.com/sebastienrousseau/pain001-sdk-go) | Go client for the REST API, tested with the conformance kit | Call the REST API from Go services |
+| **[`pain001-sdk-java`](https://github.com/sebastienrousseau/pain001-sdk-java)** | **Java client for the REST API, tested with the conformance kit** | **Call the REST API from JVM applications** |
+| [`pain001-sdk-rust`](https://github.com/sebastienrousseau/pain001-sdk-rust) | Rust client for the REST API, tested with the conformance kit | Call the REST API from Rust programs |
+| [`pain001-sdk-dotnet`](https://github.com/sebastienrousseau/pain001-sdk-dotnet) | .NET client for the REST API, tested with the conformance kit | Call the REST API from .NET applications |
+| [`pain001-sdk-cpp`](https://github.com/sebastienrousseau/pain001-sdk-cpp) | C++ client for the REST API, tested with the conformance kit | Call the REST API from C++ programs |
 
 ---
 
@@ -332,7 +341,7 @@ the CI conformance job runs. Every gate and how to reproduce it is in
 ## Security
 
 Report a vulnerability privately first, through GitHub's private
-vulnerability reporting (see below); never in a public issue.
+vulnerability reporting; never in a public issue.
 
 The client sends what you give it to the server you configure, over
 http or https, and does not follow redirects, so an API key never
@@ -350,12 +359,14 @@ Jazzer and ClusterFuzzLite (`code-change` mode) on every pull request.
 Dependencies are pinned by SHA-256 (`.mvn/checksums/`), guarded by
 `dependency-baseline.json`, and audited with OSV-Scanner on every push.
 
+Report vulnerabilities according to [SECURITY.md](SECURITY.md).
+
 ---
 
 ## Documentation
 
-[User manual](https://sebastienrousseau.github.io/pain001-sdk-java/) ·
-[API reference (Javadoc)](https://sebastienrousseau.github.io/pain001-sdk-java/api/) ·
+[User manual](https://sebastienrousseau.com/pain001-sdk-java/) ·
+[API reference (Javadoc)](https://sebastienrousseau.com/pain001-sdk-java/api/) ·
 [Developer docs](DEVELOPMENT.md) ·
 [Ecosystem map](docs/COMPARISON.md) ·
 [Implementation plan](https://github.com/sebastienrousseau/pain001/blob/main/docs/IMPLEMENTATION-PLAN.md)
@@ -397,3 +408,5 @@ This project is dual-licensed under either:
 - MIT License ([`LICENSE-MIT`](LICENSE-MIT) or <https://opensource.org/licenses/MIT>)
 
 at your option. Dependencies keep their own licences.
+
+Copyright &copy; 2026 <a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>.
