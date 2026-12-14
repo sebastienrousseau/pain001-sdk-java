@@ -3,7 +3,7 @@
 #
 # ClusterFuzzLite build image for JVM / Jazzer (AGENTS.md section 6.1),
 # pinned by SHA-256 digest for OpenSSF Scorecard Pinned-Dependencies.
-FROM gcr.io/oss-fuzz-base/base-builder-jvm:v1@sha256:81dacd79715e0ca963dbb57e387ee416635425ca7c8618f563cbed39a4a417ec
+FROM gcr.io/oss-fuzz-base/base-builder-jvm:v1@sha256:a98724acb6cbbccc808a7b41e9b6175d998d3431f6cd180324b274b3e601dca3
 
 COPY . $SRC/pain001-sdk-java
 WORKDIR $SRC/pain001-sdk-java
