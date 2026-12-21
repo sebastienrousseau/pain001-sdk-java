@@ -3,7 +3,7 @@
 #   uv pip compile --generate-hashes --python-version 3.12 docs/requirements.in -o docs/requirements.txt
 # 9.8.2 fixes GHSA-wxw8-4jgj-q85j (privacy plugin path traversal,
 # 9.5.12 to 9.8.1).
-mkdocs-material==9.8.2
+mkdocs-material==9.8.3
 # Pulled in by mkdocs-material; 13.1.1 fixes StripHTML matching attribute
 # names case sensitively.
 pymdown-extensions>=13.1.1
